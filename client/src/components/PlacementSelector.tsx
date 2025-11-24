@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Bed, Lamp, Sofa } from "lucide-react";
@@ -34,13 +34,6 @@ export default function PlacementSelector({ onSelect }: PlacementSelectorProps) 
     setSelected(item);
     onSelect?.(item);
   };
-
-  // Allow external control to reset
-  useEffect(() => {
-    const handleReset = () => setSelected(null);
-    window.addEventListener('resetPlacement', handleReset);
-    return () => window.removeEventListener('resetPlacement', handleReset);
-  }, []);
 
   return (
     <div className="w-full max-w-md mx-auto space-y-6 animate-slide-up" data-testid="placement-selector">

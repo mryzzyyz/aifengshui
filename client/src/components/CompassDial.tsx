@@ -1,14 +1,10 @@
 import { useEffect, useState } from "react";
-import { Bed, Lamp, Sofa } from "lucide-react";
-
-type ItemType = 'bed' | 'desk' | 'plant' | null;
 
 interface CompassDialProps {
   direction?: number;
-  activeItem?: ItemType;
 }
 
-export default function CompassDial({ direction = 0, activeItem = null }: CompassDialProps) {
+export default function CompassDial({ direction = 0 }: CompassDialProps) {
   const [rotation, setRotation] = useState(direction);
   const [deviceSupported, setDeviceSupported] = useState(true);
 
@@ -44,22 +40,6 @@ export default function CompassDial({ direction = 0, activeItem = null }: Compas
     { label: '西北 NW', angle: 315, char: 'NW' },
   ];
 
-  // Placement indicator configs
-  const placementIndicators = {
-    bed: [
-      { angle: 0, label: 'BED', icon: Bed },   // North
-      { angle: 90, label: 'BED', icon: Bed },  // East
-    ],
-    desk: [
-      { angle: 135, label: 'DESK', icon: Lamp }, // Southeast
-    ],
-    plant: [
-      { angle: 90, label: 'PLANT', icon: Sofa }, // East
-    ],
-  };
-
-  const activeIndicators = activeItem ? placementIndicators[activeItem] || [] : [];
-
   return (
     <div className="relative w-full max-w-sm mx-auto aspect-square flex items-center justify-center" data-testid="compass-dial">
       {/* Outer glow */}
@@ -73,56 +53,31 @@ export default function CompassDial({ direction = 0, activeItem = null }: Compas
           <circle cx="100" cy="100" r="95" fill="none" stroke="hsl(var(--border))" strokeWidth="0.5" opacity="0.3" />
           <circle cx="100" cy="100" r="85" fill="none" stroke="hsl(var(--primary))" strokeWidth="0.5" opacity="0.5" />
           
-          {directions.map((dir) => {
-            const isHighlighted = activeIndicators.some(ind => ind.angle === dir.angle);
-            return (
-              <g key={dir.angle} transform={`rotate(${dir.angle} 100 100)`}>
-                {/* Tick mark */}
-                <line
-                  x1="100"
-                  y1="10"
-                  x2="100"
-                  y2={dir.angle % 90 === 0 ? "20" : "15"}
-                  stroke={isHighlighted ? "hsl(var(--accent))" : (dir.angle % 90 === 0 ? "hsl(var(--accent))" : "hsl(var(--muted-foreground))")}
-                  strokeWidth={isHighlighted ? "3" : (dir.angle % 90 === 0 ? "2" : "1")}
-                  opacity={isHighlighted ? "1" : undefined}
-                />
-                {/* Direction label */}
-                <text
-                  x="100"
-                  y="35"
-                  textAnchor="middle"
-                  className={`font-serif text-xs ${isHighlighted ? 'fill-accent' : 'fill-foreground'}`}
-                  style={{ 
-                    fontSize: dir.angle % 90 === 0 ? '10px' : '8px', 
-                    fontWeight: isHighlighted ? 700 : (dir.angle % 90 === 0 ? 600 : 400)
-                  }}
-                  transform={`rotate(${-dir.angle} 100 35)`}
-                >
-                  {dir.char}
-                </text>
-              </g>
-            );
-          })}
+          {directions.map((dir) => (
+            <g key={dir.angle} transform={`rotate(${dir.angle} 100 100)`}>
+              {/* Tick mark */}
+              <line
+                x1="100"
+                y1="10"
+                x2="100"
+                y2={dir.angle % 90 === 0 ? "20" : "15"}
+                stroke={dir.angle % 90 === 0 ? "hsl(var(--accent))" : "hsl(var(--muted-foreground))"}
+                strokeWidth={dir.angle % 90 === 0 ? "2" : "1"}
+              />
+              {/* Direction label */}
+              <text
+                x="100"
+                y="35"
+                textAnchor="middle"
+                className="fill-foreground font-serif text-xs"
+                style={{ fontSize: dir.angle % 90 === 0 ? '10px' : '8px', fontWeight: dir.angle % 90 === 0 ? 600 : 400 }}
+                transform={`rotate(${-dir.angle} 100 35)`}
+              >
+                {dir.char}
+              </text>
+            </g>
+          ))}
         </svg>
-
-        {/* Placement indicators */}
-        {activeIndicators.map((indicator, idx) => (
-          <div
-            key={`${indicator.angle}-${idx}`}
-            className="absolute inset-0 flex items-center justify-center transition-all duration-300"
-            style={{ transform: `rotate(${indicator.angle}deg)` }}
-          >
-            <div 
-              className="absolute top-[45px] bg-accent/90 text-accent-foreground px-2 py-1 rounded-md text-xs font-bold shadow-lg animate-pulse-glow flex items-center gap-1"
-              style={{ transform: `rotate(${-indicator.angle}deg)` }}
-              data-testid={`indicator-${activeItem}-${indicator.angle}`}
-            >
-              <indicator.icon className="h-3 w-3" />
-              <span>{indicator.label}</span>
-            </div>
-          </div>
-        ))}
 
         {/* Center needle */}
         <div
