@@ -7,47 +7,73 @@ import PlacementSelector from "@/components/PlacementSelector";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
-// Simple keyword-based responses for demo //todo: remove mock functionality
-const getFengshuiResponse = (userMessage: string): string => {
-  const msg = userMessage.toLowerCase();
+// Fengshui Master Messages with rotation //todo: remove mock functionality
+const bedMessages = [
+  "For restful qi, aligning your bed toward the North or East invites calmness and steady vitality.",
+  "The bed should rest in a direction where the qi flows gently — North brings stability, East brings renewal.",
+  "Avoid facing harsh directions. A quiet Northern orientation nurtures peaceful sleep and clarity.",
+  "If possible, let your bed lean toward the East. It symbolises growth and a fresh cycle each morning.",
+  "A stable sleeping direction supports the heart-mind. North and East are the most balanced for rest.",
+];
+
+const deskMessages = [
+  "For focus and productivity, position the desk facing South-East, where the rising qi supports clear thinking.",
+  "Let your desk face an open direction. South-East helps ideas flow and keeps distractions away.",
+  "When working, avoid facing walls. The South-East orientation symbolises movement and opportunity.",
+  "A desk placed toward the South-East receives active, uplifting qi — ideal for study and planning.",
+  "Face the direction where new energy enters. South-East often enhances motivation and focus.",
+];
+
+const plantMessages = [
+  "Greenery thrives when placed toward the East — the direction of wood energy and natural growth.",
+  "Let your plant greet the morning qi. East-facing positions help it stay vibrant and balanced.",
+  "Plants are carriers of gentle wood qi. Keep them near the East to harmonise their energy with your space.",
+  "A plant placed in the East strengthens renewal and vitality within the room.",
+  "For healthy growth, guide your plant toward the East or near light-facing areas where qi circulates softly.",
+];
+
+const neutralMessages = [
+  "That's a wonderful question! In Fengshui, we focus on creating harmonious energy flow. Consider the placement, direction, and surrounding elements to optimize the space.",
+  "Great insight! Balance is key in Fengshui. Think about how natural elements - wood, fire, earth, metal, and water - interact in your space to create harmony.",
+  "I love your curiosity! Remember, Fengshui is about intention and awareness. Small adjustments can create meaningful shifts in energy and wellbeing.",
+  "Excellent question! In traditional Fengshui, we observe the flow of Chi (energy). Open pathways, natural light, and thoughtful placement all contribute to positive energy.",
+];
+
+let bedIndex = 0;
+let deskIndex = 0;
+let plantIndex = 0;
+
+type ItemType = 'bed' | 'desk' | 'plant' | null;
+
+const getFengshuiResponse = (userMessage: string): { message: string; item: ItemType } => {
+  const text = userMessage.toLowerCase();
   
-  if (msg.includes('bed') || msg.includes('bedroom') || msg.includes('sleep')) {
-    return "For optimal rest and energy, place your bed in a commanding position where you can see the door. Face it toward North or East for calm, peaceful sleep. Avoid mirrors directly facing the bed, as they can disrupt your rest.";
+  // Bed detection
+  if (text.includes('bed') || text.includes('sleep') || text.includes('rest') || text.includes('bedroom')) {
+    const msg = bedMessages[bedIndex];
+    bedIndex = (bedIndex + 1) % bedMessages.length;
+    return { message: msg, item: 'bed' };
   }
   
-  if (msg.includes('desk') || msg.includes('office') || msg.includes('work') || msg.includes('study')) {
-    return "Position your desk facing an open, inspiring direction - ideally toward a window. The Southeast direction supports focus and productivity. Ensure you have a solid wall behind you for support and stability.";
+  // Desk detection
+  if (text.includes('desk') || text.includes('study') || text.includes('work') || text.includes('office') || text.includes('table')) {
+    const msg = deskMessages[deskIndex];
+    deskIndex = (deskIndex + 1) % deskMessages.length;
+    return { message: msg, item: 'desk' };
   }
   
-  if (msg.includes('plant') || msg.includes('green') || msg.includes('garden')) {
-    return "Plants bring wonderful life energy! Place them near East or South-facing windows to harness growth energy. Jade plants and bamboo are especially auspicious. Avoid large plants in the bedroom, they're better in living areas.";
+  // Plant detection
+  if (text.includes('plant') || text.includes('tree') || text.includes('greenery') || text.includes('green') || text.includes('garden')) {
+    const msg = plantMessages[plantIndex];
+    plantIndex = (plantIndex + 1) % plantMessages.length;
+    return { message: msg, item: 'plant' };
   }
   
-  if (msg.includes('color') || msg.includes('paint')) {
-    return "Colors carry powerful energy! Earth tones like beige and terracotta bring stability. Soft greens promote growth and healing. Gentle blues create calm. Choose based on the room's purpose and the energy you want to cultivate.";
-  }
-  
-  if (msg.includes('mirror') || msg.includes('reflection')) {
-    return "Mirrors are energy amplifiers! Place them to reflect beautiful views or natural light. Avoid mirrors facing the bed or main door. In the dining area, mirrors can symbolically double your abundance.";
-  }
-  
-  if (msg.includes('water') || msg.includes('fountain')) {
-    return "Water features bring prosperity and flow! Place them in the North area for career luck, or Southeast for wealth. Ensure water is always clean and flowing. Avoid water features in the bedroom.";
-  }
-  
-  if (msg.includes('door') || msg.includes('entrance') || msg.includes('entry')) {
-    return "Your main entrance is crucial - it's where energy enters! Keep it well-lit, welcoming, and clutter-free. A beautiful plant or artwork near the entrance sets positive intentions for all who enter.";
-  }
-  
-  // Default responses //todo: remove mock functionality
-  const defaultResponses = [
-    "That's a wonderful question! In Fengshui, we focus on creating harmonious energy flow. Consider the placement, direction, and surrounding elements to optimize the space.",
-    "Great insight! Balance is key in Fengshui. Think about how natural elements - wood, fire, earth, metal, and water - interact in your space to create harmony.",
-    "I love your curiosity! Remember, Fengshui is about intention and awareness. Small adjustments can create meaningful shifts in energy and wellbeing.",
-    "Excellent question! In traditional Fengshui, we observe the flow of Chi (energy). Open pathways, natural light, and thoughtful placement all contribute to positive energy.",
-  ];
-  
-  return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+  // Neutral fallback
+  return { 
+    message: neutralMessages[Math.floor(Math.random() * neutralMessages.length)],
+    item: null
+  };
 };
 
 interface Message {
@@ -68,6 +94,7 @@ export default function Home() {
     },
   ]);
   const [isTyping, setIsTyping] = useState(false);
+  const [selectedItem, setSelectedItem] = useState<ItemType>(null);
 
   const handleSendMessage = (text: string) => {
     const now = new Date();
@@ -85,7 +112,11 @@ export default function Home() {
     // Simulate AI typing
     setIsTyping(true);
     setTimeout(() => {
-      const aiResponse = getFengshuiResponse(text);
+      const { message: aiResponse, item } = getFengshuiResponse(text);
+      
+      // Update selected item for compass
+      setSelectedItem(item);
+      
       const aiMessage: Message = {
         id: Date.now() + 1,
         text: aiResponse,
@@ -160,7 +191,7 @@ export default function Home() {
                 <CompassDial />
               </div>
 
-              <PlacementSelector />
+              <PlacementSelector selected={selectedItem} onSelect={setSelectedItem} />
             </div>
           </TabsContent>
         </Tabs>

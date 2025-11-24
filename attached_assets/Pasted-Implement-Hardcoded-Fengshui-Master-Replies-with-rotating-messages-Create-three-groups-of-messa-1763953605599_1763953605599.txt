@@ -1,0 +1,125 @@
+Implement Hardcoded “Fengshui Master” Replies (with rotating messages)
+
+Create three groups of messages: Bed, Desk, Plant.
+
+Each group contains 5 messages that sound like a real Fengshui master — calm, confident, and rooted in traditional terminology but not overly complex.
+
+Set up keyword detection, e.g.:
+
+“bed”, “sleep”, “rest”
+
+“desk”, “study”, “work”
+
+“plant”, “greenery”, “tree”, “growth”
+
+When the user sends a message containing any keyword:
+
+Identify the item category
+
+Pull one message from that category’s list
+
+Rotate the index
+
+Trigger compass UI update for that item
+
+Example structure:
+
+let bedIndex = 0;
+let deskIndex = 0;
+let plantIndex = 0;
+
+const bedMessages = [...];
+const deskMessages = [...];
+const plantMessages = [...];
+
+function getReply(text) {
+    text = text.toLowerCase();
+
+    if (text.includes("bed") || text.includes("sleep")) {
+        const msg = bedMessages[bedIndex];
+        bedIndex = (bedIndex + 1) % bedMessages.length;
+        showBedIndicators();
+        return msg;
+    }
+
+    if (text.includes("desk") || text.includes("study") || text.includes("work")) {
+        const msg = deskMessages[deskIndex];
+        deskIndex = (deskIndex + 1) % deskMessages.length;
+        showDeskIndicators();
+        return msg;
+    }
+
+    if (text.includes("plant") || text.includes("tree") || text.includes("greenery")) {
+        const msg = plantMessages[plantIndex];
+        plantIndex = (plantIndex + 1) % plantMessages.length;
+        showPlantIndicators();
+        return msg;
+    }
+
+    return getNeutralMessage(); // fallback
+}
+
+🌿 Hardcoded Fengshui Master Messages
+🛏️ Bed Messages (5)
+
+“For restful qi, aligning your bed toward the North or East invites calmness and steady vitality.”
+
+“The bed should rest in a direction where the qi flows gently — North brings stability, East brings renewal.”
+
+“Avoid facing harsh directions. A quiet Northern orientation nurtures peaceful sleep and clarity.”
+
+“If possible, let your bed lean toward the East. It symbolises growth and a fresh cycle each morning.”
+
+“A stable sleeping direction supports the heart-mind. North and East are the most balanced for rest.”
+
+🪑 Desk Messages (5)
+
+“For focus and productivity, position the desk facing South-East, where the rising qi supports clear thinking.”
+
+“Let your desk face an open direction. South-East helps ideas flow and keeps distractions away.”
+
+“When working, avoid facing walls. The South-East orientation symbolises movement and opportunity.”
+
+“A desk placed toward the South-East receives active, uplifting qi — ideal for study and planning.”
+
+“Face the direction where new energy enters. South-East often enhances motivation and focus.”
+
+🌱 Plant Messages (5)
+
+“Greenery thrives when placed toward the East — the direction of wood energy and natural growth.”
+
+“Let your plant greet the morning qi. East-facing positions help it stay vibrant and balanced.”
+
+“Plants are carriers of gentle wood qi. Keep them near the East to harmonise their energy with your space.”
+
+“A plant placed in the East strengthens renewal and vitality within the room.”
+
+“For healthy growth, guide your plant toward the East or near light-facing areas where qi circulates softly.”
+
+🗣️ Example User Inputs That Should Trigger Replies
+
+Replit can use this mapping to understand how to activate the response logic.
+
+Bed-related user messages
+
+“Where should I put my bed?”
+
+“Which direction is good for sleep?”
+
+“Is my bed in the right place?”
+
+Desk-related user messages
+
+“Where should I face when studying?”
+
+“What direction is good for my desk?”
+
+“How to place my work table?”
+
+Plant-related user messages
+
+“Where should I put my plant?”
+
+“Which corner is best for greenery?”
+
+“How to position a plant for good energy?”

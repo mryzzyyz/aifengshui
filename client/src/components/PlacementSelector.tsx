@@ -6,6 +6,7 @@ import { Bed, Lamp, Sofa } from "lucide-react";
 type ItemType = 'bed' | 'desk' | 'plant' | null;
 
 interface PlacementSelectorProps {
+  selected?: ItemType;
   onSelect?: (item: ItemType) => void;
 }
 
@@ -27,11 +28,16 @@ const suggestions = {
   },
 };
 
-export default function PlacementSelector({ onSelect }: PlacementSelectorProps) {
-  const [selected, setSelected] = useState<ItemType>(null);
+export default function PlacementSelector({ selected: externalSelected, onSelect }: PlacementSelectorProps) {
+  const [internalSelected, setInternalSelected] = useState<ItemType>(null);
+  
+  // Use external selected if provided, otherwise use internal state
+  const selected = externalSelected !== undefined ? externalSelected : internalSelected;
 
   const handleSelect = (item: ItemType) => {
-    setSelected(item);
+    if (externalSelected === undefined) {
+      setInternalSelected(item);
+    }
     onSelect?.(item);
   };
 
