@@ -1,0 +1,105 @@
+Build a mobile-friendly web app called “AI Fengshui Assistant”.
+The goal is NOT accuracy, but a smooth, beautiful user experience with simple demo logic.
+
+🌿 1. Main Features
+A. Fengshui Chatbot (Hardcoded AI)
+
+A chat interface where the “AI” gives prewritten or rule-based responses.
+
+No real AI backend needed—just simple keyword matching or randomised replies.
+
+Example:
+
+User mentions “plant” → app replies with a friendly Fengshui tip
+
+User mentions “bed” → reply with a gentle general suggestion
+
+Focus on aesthetic chat UI:
+
+Rounded chat bubbles
+
+Soft gradients
+
+Animated typing dots (…)
+
+Gentle transitions
+
+B. Digital Luopan Compass (Simple Compass UI)
+
+Use JavaScript’s DeviceOrientation API (or mock values if unsupported).
+
+Display a modern, stylised Fengshui compass:
+
+Circular dial
+
+Elegant markings
+
+Smooth CSS rotation animation
+
+Placement Suggestions (Simple Rules):
+
+If user selects an item (bed/desk/plant), show very general suggestions:
+
+Bed → “Place toward a calm direction like North or East.”
+
+Plant → “Place near light-facing directions.”
+
+Desk → “Face an open direction for focus.”
+
+Rules can be completely arbitrary—just for demo purposes.
+
+🎨 2. Aesthetic & Design Requirements (Main Focus)
+Visual Style
+
+Minimal, modern, soft tones (beige, jade, gold, pastel colors)
+
+Subtle shadows and layered cards
+
+Smooth slide-in transitions between sections
+
+Layout
+
+Two main tabs:
+
+Chatbot
+
+Compass
+
+Large spacing, rounded corners, soft animations
+
+Animations
+
+Floating compass needle
+
+Gentle fade-in for messages
+
+Button hover effects
+
+Micro-interactions (tap ripple, compass glow)
+
+Typography
+
+Elegant serif headings + clean sans-serif body text
+
+Chinese-style accents optional
+
+💡 3. Tech Stack (Simple)
+
+HTML + CSS + JavaScript
+
+Use no backend unless necessary
+
+Use CSS transitions & animations heavily
+
+Use SVG for the compass dial for smooth rotation
+
+🎯 4. Core Goal
+
+Create a beautiful, interactive demo that “feels” like a modern digital Fengshui tool, without needing real AI or accurate Fengshui math.
+
+Focus on:
+✔ Experience
+✔ Visuals
+✔ Interaction
+❌ Not accuracy
+❌ Not real NLP
